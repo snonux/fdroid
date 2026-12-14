@@ -43,6 +43,7 @@ Where each app keeps its version:
 | player | `player-android/pubspec.yaml` |
 | gunrunners | `CMakeLists.txt` (`project(Gunrunners VERSION X.Y.Z ...)`) |
 | filebrowser | `filebrowser-android/pubspec.yaml` |
+| webterm | `webterm-android/pubspec.yaml` |
 
 For a Flutter app the pubspec sits next to the `fastlane:` dir named in
 `apps.yml`. Add a row here when onboarding an app that keeps it elsewhere.
@@ -51,7 +52,9 @@ Always read the canonical release branch, not the working tree and not
 `origin/HEAD`: a checkout can be dirty or on a feature branch, and a repo's
 default branch can be stale. All apps use `origin/main` except File Browser,
 which uses `origin/master`. File Browser also shares its repo with a server,
-so only its `android-vX.Y.Z` tags belong to the Android app.
+so only its `android-vX.Y.Z` tags belong to the Android app. Webterm shares
+its repo with a container image in the same way (`android-vX.Y.Z` tags, on
+`origin/main`).
 
 ```fish
 for r in quicklog turbonotes comicredr restforge player turbolaunch turbomon gunrunners
@@ -76,6 +79,16 @@ else
     set tag '(none)'
 end
 echo "$r: tag $tag, $commits commits since; code: $code"
+set r webterm
+set tag (git -C ~/git/$r tag --list 'android-v*' --sort=-v:refname | head -1)
+set code (git -C ~/git/$r grep -hE '^version:' origin/main -- webterm-android/pubspec.yaml)
+set commits (git -C ~/git/$r rev-list --count origin/main)
+if test -n "$tag"
+    set commits (git -C ~/git/$r rev-list --count "$tag..origin/main")
+else
+    set tag '(none)'
+end
+echo "$r: tag $tag, $commits commits since; code: $code"
 ```
 
 Read the result like this:
@@ -95,7 +108,8 @@ its head; check with `git log -3 <branch> -- <version file>` that nothing
 unrelated was pushed after the bump that should not ship). The existing tags
 are lightweight `vX.Y.Z` tags, so keep to that. File Browser is the exception:
 use `android-vX.Y.Z`, its `master` branch, and its `android-release.yml`
-workflow because the server owns the plain `vX.Y.Z` tags.
+workflow because the server owns the plain `vX.Y.Z` tags. Webterm likewise uses
+`android-vX.Y.Z` and `android-release.yml`, on `main`.
 
 ```fish
 git -C ~/git/<repo> tag vX.Y.Z <sha>

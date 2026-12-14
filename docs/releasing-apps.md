@@ -40,6 +40,7 @@ phones have seen the version. Only tag a version that is already in the code
 | Player | snonux/player | `player-android/pubspec.yaml` | `vX.Y.Z` | `release.yml` |
 | GunRunners | snonux/gunrunners | `CMakeLists.txt`, `project(Gunrunners VERSION X.Y.Z)` | `vX.Y.Z` | `release.yml`, not Flutter, one APK |
 | File Browser | snonux/filebrowser | `filebrowser-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
+| Webterm | snonux/webterm | `webterm-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
 
 For a pubspec, the version is the part of `version:` before `+`; the build
 number after `+` must grow with every release, or phones see no update.
@@ -52,6 +53,10 @@ same repo, so the Android app uses `android-vX.Y.Z` and its workflow is
 `release.yml`. The F-Droid sync ignores server releases because their assets
 do not match.
 
+Webterm is the same case: its repo's `vX.Y.Z` tags belong to the container
+image and Helm chart, so the app in `webterm-android/` uses `android-vX.Y.Z`
+and `android-release.yml`, on `main`.
+
 ## Auto release tagging
 
 Agent sessions (Claude Code in the cloud) can push commits to `main` but
@@ -60,7 +65,7 @@ create tags. They can start workflows. So the Release workflow's manual run
 creates the tag itself:
 
 - `workflow_dispatch` takes a `tag` input, e.g. `v1.2.3` (`android-v1.2.3`
-  for File Browser).
+  for File Browser and Webterm).
 - **The tag exists**: the run rebuilds it, as before (e.g. after fixing a
   secret). It never moves a tag.
 - **The tag does not exist**: the first step reads the version file at the

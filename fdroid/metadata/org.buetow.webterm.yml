@@ -1,0 +1,12 @@
+# Store listing comes from webterm-android/fastlane/ at the release tag.
+Categories:
+  - System
+  - Internet
+License: MIT
+AuthorName: Paul Buetow
+AuthorWebSite: https://github.com/snonux/webterm
+SourceCode: https://github.com/snonux/webterm
+IssueTracker: https://github.com/snonux/webterm/issues
+Changelog: https://github.com/snonux/webterm/releases
+
+AutoName: Webterm
