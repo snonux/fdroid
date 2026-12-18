@@ -41,6 +41,7 @@ phones have seen the version. Only tag a version that is already in the code
 | GunRunners | snonux/gunrunners | `CMakeLists.txt`, `project(Gunrunners VERSION X.Y.Z)` | `vX.Y.Z` | `release.yml`, not Flutter, one APK |
 | File Browser | snonux/filebrowser | `filebrowser-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
 | Webterm | snonux/webterm | `webterm-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
+| Assistants | snonux/assistants | `assistants-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
 
 For a pubspec, the version is the part of `version:` before `+`; the build
 number after `+` must grow with every release, or phones see no update.

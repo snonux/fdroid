@@ -1,0 +1,12 @@
+# Store listing comes from assistants-android/fastlane/ at the release tag.
+Categories:
+  - Internet
+  - Science & Education
+License: MIT
+AuthorName: Paul Buetow
+AuthorWebSite: https://github.com/snonux/assistants
+SourceCode: https://github.com/snonux/assistants
+IssueTracker: https://github.com/snonux/assistants/issues
+Changelog: https://github.com/snonux/assistants/releases
+
+AutoName: Assistants

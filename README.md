@@ -123,6 +123,16 @@ Terminal for your own webterm (ttyd) server, with sessions that survive. (in `we
   <img src="screenshots/webterm/3.png" width="180" alt="Webterm screenshot 3">
 </p>
 
+### [Assistants](https://github.com/snonux/assistants)
+
+Chat with your own LLM bots on your assistants server. (in `assistants-android/`)
+
+<p>
+  <img src="screenshots/assistants/1.png" width="180" alt="Assistants screenshot 1">
+  <img src="screenshots/assistants/2.png" width="180" alt="Assistants screenshot 2">
+  <img src="screenshots/assistants/3.png" width="180" alt="Assistants screenshot 3">
+</p>
+
 These are all the apps in the repository; [`apps.yml`](apps.yml) is the list
 the publish workflow reads. The screenshots in [`screenshots/`](screenshots)
 are copied from each app's own repository.
