@@ -133,6 +133,16 @@ Chat with your own LLM bots on your assistants server. (in `assistants-android/`
   <img src="screenshots/assistants/3.png" width="180" alt="Assistants screenshot 3">
 </p>
 
+### [Foorier](https://github.com/snonux/foorier)
+
+Full-screen visualizer for whatever music is playing.
+
+<p>
+  <img src="screenshots/foorier/1.jpg" width="260" alt="Foorier screenshot 1">
+  <img src="screenshots/foorier/2.jpg" width="260" alt="Foorier screenshot 2">
+  <img src="screenshots/foorier/3.jpg" width="260" alt="Foorier screenshot 3">
+</p>
+
 These are all the apps in the repository; [`apps.yml`](apps.yml) is the list
 the publish workflow reads. The screenshots in [`screenshots/`](screenshots)
 are copied from each app's own repository.

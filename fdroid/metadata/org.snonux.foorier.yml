@@ -1,0 +1,12 @@
+# Store text, icon, screenshots and changelogs come from the app repo's
+# fastlane/ dir, synced into metadata/org.snonux.foorier/ by scripts/sync_apps.py.
+Categories:
+  - Multimedia
+License: Apache-2.0
+AuthorName: Paul Buetow
+AuthorWebSite: https://foo.zone
+SourceCode: https://github.com/snonux/foorier
+IssueTracker: https://github.com/snonux/foorier/issues
+Changelog: https://github.com/snonux/foorier/blob/main/CHANGELOG.md
+
+AutoName: Foorier

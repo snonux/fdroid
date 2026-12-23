@@ -38,7 +38,7 @@ Where each app keeps its version:
 
 | App repo | Version lives in |
 |---|---|
-| quicklog, turbonotes, comicredr, turbolaunch, turbomon | `pubspec.yaml` (`version: X.Y.Z+N`) |
+| quicklog, turbonotes, comicredr, turbolaunch, turbomon, foorier | `pubspec.yaml` (`version: X.Y.Z+N`) |
 | restforge | `flutter/pubspec.yaml` |
 | player | `player-android/pubspec.yaml` |
 | gunrunners | `CMakeLists.txt` (`project(Gunrunners VERSION X.Y.Z ...)`) |
@@ -58,7 +58,7 @@ its repo with a container image in the same way (`android-vX.Y.Z` tags, on
 `origin/main`).
 
 ```fish
-for r in quicklog turbonotes comicredr restforge player turbolaunch turbomon gunrunners
+for r in quicklog turbonotes comicredr restforge player turbolaunch turbomon gunrunners foorier
     set tag (git -C ~/git/$r tag --sort=-v:refname | head -1)
     set code (git -C ~/git/$r grep -hE '^version:|^project\(.* VERSION ' origin/main -- \
         pubspec.yaml flutter/pubspec.yaml player-android/pubspec.yaml CMakeLists.txt)
