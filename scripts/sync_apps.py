@@ -37,9 +37,21 @@ def request(url, accept="application/vnd.github+json"):
     return urllib.request.urlopen(urllib.request.Request(url, headers=headers))
 
 
-def api_json(path):
-    with request(f"{API}{path}") as resp:
-        return json.load(resp)
+def api_items(path):
+    """Yield the items of a GitHub listing, requesting further pages on demand.
+
+    GitHub names the next page in the Link header and leaves it out on the last
+    one, so the items only run out where the listing really ends. A page that
+    cannot be read raises, so no caller mistakes a partial listing for all of it.
+    """
+    url = f"{API}{path}"
+    while url:
+        with request(url) as resp:
+            items = json.load(resp)
+            following = re.search(r'<([^>]+)>; *rel="next"',
+                                  resp.headers.get("Link", ""))
+        yield from items
+        url = following[1] if following else None
 
 
 def download(url, dest, accept):
@@ -50,18 +62,25 @@ def download(url, dest, accept):
 
 
 def wanted_releases(app, keep):
+    """Return (tag, assets) of the newest `keep` stable releases with matching APKs.
+
+    Reads on until `keep` are found or the listing ends, because main() deletes
+    every APK not returned here: stopping after the first page would unpublish
+    a stable release as soon as a page full of prereleases is newer than it.
+    """
     pattern = re.compile(app["assets"])
-    releases = api_json(f"/repos/{app['github']}/releases?per_page=30")
-    picked = []
-    for rel in releases:
+    # Keyed by tag: a release published between two page requests shifts the
+    # listing, so the next page can repeat a release that was already picked.
+    picked = {}
+    for rel in api_items(f"/repos/{app['github']}/releases?per_page=30"):
         if rel["draft"] or rel["prerelease"]:
             continue
         assets = [a for a in rel["assets"] if pattern.search(a["name"])]
         if assets:
-            picked.append((rel["tag_name"], assets))
+            picked[rel["tag_name"]] = assets
         if len(picked) == keep:
             break
-    return picked
+    return list(picked.items())
 
 
 def sync_apks(app, releases):
@@ -116,8 +135,10 @@ def main():
         try:
             releases = wanted_releases(app, int(app.get("keep", default_keep)))
         except urllib.error.HTTPError as err:
-            # A repo this token cannot read (private, renamed, deleted): keep
-            # what is already published for the app and update the others.
+            # A repo this token cannot read (private, renamed, deleted), or a
+            # later page of its releases that failed. Without the whole list
+            # there is no telling which APKs are outdated, so keep what is
+            # already published for the app and update the others.
             print(f"::warning::{app['github']}: releases not readable "
                   f"(HTTP {err.code}); keeping its published APKs")
             wanted |= {apk.name for apk in REPO_DIR.glob(f"{app['id']}_*.apk")}
