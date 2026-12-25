@@ -45,6 +45,7 @@ Where each app keeps its version:
 | filebrowser | `filebrowser-android/pubspec.yaml` |
 | webterm | `webterm-android/pubspec.yaml` |
 | assistants | `assistants-android/pubspec.yaml` |
+| outside | `outside-android/pubspec.yaml` |
 
 For a Flutter app the pubspec sits next to the `fastlane:` dir named in
 `apps.yml`. Add a row here when onboarding an app that keeps it elsewhere.
@@ -93,6 +94,16 @@ echo "$r: tag $tag, $commits commits since; code: $code"
 set r assistants
 set tag (git -C ~/git/$r tag --list 'android-v*' --sort=-v:refname | head -1)
 set code (git -C ~/git/$r grep -hE '^version:' origin/main -- assistants-android/pubspec.yaml)
+set commits (git -C ~/git/$r rev-list --count origin/main)
+if test -n "$tag"
+    set commits (git -C ~/git/$r rev-list --count "$tag..origin/main")
+else
+    set tag '(none)'
+end
+echo "$r: tag $tag, $commits commits since; code: $code"
+set r outside
+set tag (git -C ~/git/$r tag --list 'android-v*' --sort=-v:refname | head -1)
+set code (git -C ~/git/$r grep -hE '^version:' origin/main -- outside-android/pubspec.yaml)
 set commits (git -C ~/git/$r rev-list --count origin/main)
 if test -n "$tag"
     set commits (git -C ~/git/$r rev-list --count "$tag..origin/main")

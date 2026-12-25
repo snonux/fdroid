@@ -133,6 +133,16 @@ Chat with your own LLM bots on your assistants server. (in `assistants-android/`
   <img src="screenshots/assistants/3.png" width="180" alt="Assistants screenshot 3">
 </p>
 
+### [Outside](https://github.com/snonux/outside)
+
+The weather and the air outside, in one look. (in `outside-android/`)
+
+<p>
+  <img src="screenshots/outside/1.png" width="180" alt="Outside screenshot 1">
+  <img src="screenshots/outside/2.png" width="180" alt="Outside screenshot 2">
+  <img src="screenshots/outside/3.png" width="180" alt="Outside screenshot 3">
+</p>
+
 ### [Foorier](https://github.com/snonux/foorier)
 
 Full-screen visualizer for whatever music is playing.
