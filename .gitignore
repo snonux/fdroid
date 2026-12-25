@@ -7,3 +7,4 @@ fdroid/keystore.p12
 *.jks
 *.p12
 *.keystore
+__pycache__/
