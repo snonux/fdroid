@@ -69,6 +69,11 @@ apps:
     assets: '^assistants-android-v[0-9]+\.[0-9]+\.[0-9]+-(armeabi-v7a|arm64-v8a|x86_64)\.apk$'
     fastlane: assistants-android/fastlane/metadata/android
 
+  - id: org.buetow.outside
+    github: snonux/outside
+    assets: '^outside-android-v[0-9]+\.[0-9]+\.[0-9]+-(armeabi-v7a|arm64-v8a|x86_64)\.apk$'
+    fastlane: outside-android/fastlane/metadata/android
+
   - id: org.snonux.foorier
     github: snonux/foorier
     assets: '^foorier-v[0-9]+\.[0-9]+\.[0-9]+-(armeabi-v7a|arm64-v8a|x86_64)\.apk$'

@@ -1,0 +1,11 @@
+# Store listing comes from outside-android/fastlane/ at the release tag.
+Categories:
+  - Weather
+License: MIT
+AuthorName: Paul Buetow
+AuthorWebSite: https://github.com/snonux/outside
+SourceCode: https://github.com/snonux/outside
+IssueTracker: https://github.com/snonux/outside/issues
+Changelog: https://github.com/snonux/outside/releases
+
+AutoName: Outside

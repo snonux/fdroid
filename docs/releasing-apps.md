@@ -42,6 +42,7 @@ phones have seen the version. Only tag a version that is already in the code
 | File Browser | snonux/filebrowser | `filebrowser-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
 | Webterm | snonux/webterm | `webterm-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
 | Assistants | snonux/assistants | `assistants-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
+| Outside | snonux/outside | `outside-android/pubspec.yaml` | `android-vX.Y.Z` | `android-release.yml` |
 | Foorier | snonux/foorier | `pubspec.yaml` | `vX.Y.Z` | `release.yml` |
 
 For a pubspec, the version is the part of `version:` before `+`; the build
@@ -57,7 +58,7 @@ do not match.
 
 Webterm is the same case: its repo's `vX.Y.Z` tags belong to the container
 image and Helm chart, so the app in `webterm-android/` uses `android-vX.Y.Z`
-and `android-release.yml`, on `main`.
+and `android-release.yml`, on `main`. So do Assistants and Outside.
 
 ## Auto release tagging
 
